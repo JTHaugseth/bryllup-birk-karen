@@ -429,6 +429,11 @@ h1, h2, .intro, .lead { text-wrap: balance; }
 
 /* Skjema */
 .form-wrap { padding-top: 2rem; }
+/* Svarsiden fyller alltid hele skjermen, også når bare takkekortet vises.
+   Bunnen med hilsen og blomsterranker ligger da helt nederst. */
+body.side-svar { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+body.side-svar > footer { margin-top: auto; }
+body.side-svar > :is(header, .form-wrap) { width: 100%; } /* beholder full bredde i flex-oppsettet */
 form { text-align: left; max-width: 580px; margin: 0 auto; }
 form.framed { padding: 2.5rem 2.25rem 2rem; }
 .field { margin-bottom: 1.6rem; }

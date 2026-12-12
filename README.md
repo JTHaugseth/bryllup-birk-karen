@@ -30,6 +30,8 @@ Når teksten er riktig, kan dere fjerne `<span class="placeholder">` rundt den.
 
 **Blomster:** pynten er tegnet som SVG i stil med grønne blader og hvite blomster, med lilla peoner kun i hjørnerankene. Hjørnerankene er `images/ranke-1.svg` til `ranke-4.svg` (én per hjørne), skillelinjen under datoen og i bunnen er `images/skille.svg`, kvistene ved overskriftene er `images/kvist.svg`, og rankene over kortene er `images/kort-a.svg` og `kort-b.svg`. Alle kan byttes ut med egne bilder (PNG eller SVG med gjennomsiktig bakgrunn) ved å beholde filnavnet.
 
+**Etter endringer i CSS eller JavaScript:** øk tallet i `?v=2` (til `?v=3` osv.) der `style.css` og `.js`-filene lenkes inn i `index.html` og `svar.html`. Da henter nettleserne de nye filene med en gang i stedet for å bruke gamle kopier.
+
 ## 2. Koble til Google Sheet (ca. 5 minutter)
 
 Gjør dette på Google-kontoen som skal eie svarene (helst Karen eller Birk sin).
