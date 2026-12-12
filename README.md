@@ -57,7 +57,7 @@ Endrer dere scriptet senere: **Implementer → Administrer implementeringer → 
 
 ## 3. Nettsiden ligger på GitHub Pages
 
-Siden publiseres automatisk fra `main`-grenen i dette repoet med GitHub Pages, på adressen https://karenogbirk.no. Hver gang dere pusher til `main`, oppdateres siden etter et minutt eller to. Fila `CNAME` forteller GitHub hvilket domene siden skal bruke. Ikke slett den.
+Siden publiseres automatisk fra `main`-grenen i dette repoet med GitHub Pages, på adressen https://karenogbirk.no. Hver gang dere pusher til `main`, oppdateres siden etter et minutt eller to.
 
 Repoet er offentlig (det kreves for GitHub Pages på en gratis konto). Det er greit: koden inneholder ingenting hemmelig, og svarene ligger i det private Google Sheet-et.
 
