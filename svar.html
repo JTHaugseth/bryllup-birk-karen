@@ -3,31 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Svar – Birk &amp; Karen</title>
+  <title>Svar – Karen Elisabeth &amp; Birk</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#faf6ee">
   <link rel="canonical" href="https://karenogbirk.no/svar.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Inntoning: slås bare på når bevegelse er ønsket. Vises alt uansett hvis animasjon.js ikke laster.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('fade');
+      setTimeout(function () { if (!window.__fadeOK) document.documentElement.classList.remove('fade'); }, 2500);
+    }
+  </script>
 </head>
 <body>
+  <div class="garland" aria-hidden="true">
+    <img class="tl" src="images/ranke-1.svg" alt="">
+    <img class="tr" src="images/ranke-2.svg" alt="">
+  </div>
+
   <nav>
     <a href="index.html">Informasjon</a>
     <a href="svar.html" aria-current="page">Svar</a>
   </nav>
 
-  <header class="hero">
-    <img class="flower" src="images/blomster.svg" alt="">
-    <p class="eyebrow">Birk &amp; Karen</p>
+  <header class="hero compact">
+    <p class="names small"><span class="nowrap">Karen Elisabeth</span> <span class="nowrap"><span class="amp">&amp;</span> Birk</span></p>
     <h1>Kommer du?</h1>
+    <!-- TODO: riktig svarfrist -->
+    <p class="lead">Gi oss svar innen <span class="placeholder">1. desember 2026</span>.</p>
+    <img class="flower skille" src="images/skille.svg" alt="">
   </header>
 
-  <section style="padding-top:0">
-    <form id="rsvp" novalidate>
+  <section class="form-wrap">
+    <form id="rsvp" class="framed" novalidate>
       <div class="field">
         <label for="name">Navn</label>
-        <input type="text" id="name" name="name" maxlength="100" required autocomplete="name">
+        <input type="text" id="name" name="name" maxlength="100" required autocomplete="name" autocapitalize="words" enterkeyhint="next">
       </div>
 
       <fieldset class="field">
@@ -40,12 +55,18 @@
 
       <div class="field" data-show-if-yes>
         <label for="guests">Antall personer (inkludert deg)</label>
-        <input type="number" id="guests" name="guests" min="1" max="10" value="1" inputmode="numeric">
+        <div class="stepper">
+          <button type="button" data-step="-1" aria-label="Færre personer">−</button>
+          <input type="number" id="guests" name="guests" min="1" max="10" value="1" inputmode="numeric">
+          <button type="button" data-step="1" aria-label="Flere personer">+</button>
+        </div>
+        <!-- Navnefelt for hver ekstra person legges inn her av rsvp.js -->
+        <div class="guest-names" id="guest-names" aria-live="polite"></div>
       </div>
 
       <div class="field" data-show-if-yes>
-        <label for="allergies">Allergier eller matpreferanser</label>
-        <input type="text" id="allergies" name="allergies" maxlength="300">
+        <label for="allergies">Allergier</label>
+        <input type="text" id="allergies" name="allergies" maxlength="300" enterkeyhint="next">
       </div>
 
       <div class="field">
@@ -59,20 +80,28 @@
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
       </div>
 
-      <p style="text-align:center"><button class="button" type="submit">Send svar</button></p>
+      <p class="submit"><button class="button" type="submit">Send svar</button></p>
       <p class="status" role="status" aria-live="polite"></p>
     </form>
 
-    <div class="thanks" hidden>
-      <h2>Tusen takk!</h2>
+    <div class="thanks framed" hidden>
+      <img class="sprig" src="images/kvist.svg" alt="">
+      <h2 class="script-heading">Tusen takk!</h2>
       <p id="thanks-text">Vi har fått svaret ditt.</p>
       <p><a href="index.html">Tilbake til informasjon</a></p>
     </div>
-
-    <img class="flower bottom" src="images/blomster.svg" alt="">
   </section>
 
-  <footer>Med kjærlig hilsen Birk &amp; Karen</footer>
+  <footer>
+    <img class="flower bottom skille" src="images/skille.svg" alt="">
+    <p>Med kjærlig hilsen</p>
+    <p class="script">Karen Elisabeth &amp; Birk</p>
+    <div class="garland bottom" aria-hidden="true">
+      <img class="bl" src="images/ranke-3.svg" alt="">
+      <img class="br" src="images/ranke-4.svg" alt="">
+    </div>
+  </footer>
   <script src="rsvp.js"></script>
+  <script src="animasjon.js"></script>
 </body>
 </html>

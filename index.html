@@ -3,69 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Birk &amp; Karen gifter seg</title>
-  <meta name="description" content="Informasjon om bryllupet til Birk og Karen.">
+  <title>Karen Elisabeth &amp; Birk gifter seg</title>
+  <meta name="description" content="Informasjon om bryllupet til Karen Elisabeth og Birk, 10. juli 2027 i Sykkylven.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#faf6ee">
   <link rel="canonical" href="https://karenogbirk.no/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Inntoning: slås bare på når bevegelse er ønsket. Vises alt uansett hvis animasjon.js ikke laster.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('fade');
+      setTimeout(function () { if (!window.__fadeOK) document.documentElement.classList.remove('fade'); }, 2500);
+    }
+  </script>
 </head>
 <body>
+  <div class="screen first">
+  <div class="garland" aria-hidden="true">
+    <img class="tl" src="images/ranke-1.svg" alt="">
+    <img class="tr" src="images/ranke-2.svg" alt="">
+  </div>
   <nav>
     <a href="index.html" aria-current="page">Informasjon</a>
     <a href="svar.html">Svar</a>
   </nav>
 
   <header class="hero">
-    <img class="flower" src="images/blomster.svg" alt="">
+    <div class="hero-text">
     <p class="eyebrow">Vi gifter oss</p>
-    <h1>Birk <span class="amp">&amp;</span> Karen</h1>
-    <!-- TODO: riktig dato -->
-    <p class="date"><span class="placeholder">Lørdag 1. januar 2027</span></p>
-    <!-- Bytt src til images/bilde.jpg når dere har bildet -->
-    <img class="photo" src="images/bilde-placeholder.svg" alt="Birk og Karen">
-  </header>
+    <h1 class="names"><span class="nowrap">Karen Elisabeth</span> <span class="nowrap"><span class="amp">&amp;</span> Birk</span></h1>
+    <!-- TODO: bekreft året -->
+    <p class="date"><span class="placeholder">Lørdag 10. juli 2027</span></p>
+    <img class="flower skille" src="images/skille.svg" alt="">
+    </div>
 
-  <section>
-    <hr class="divider">
-    <p style="margin-top:2rem">
+    <!-- Lysbildefremvisning. Første bilde vises først. Legg til eller fjern <img>-linjer for å endre bildene. -->
+    <div class="slideshow" aria-roledescription="lysbildefremvisning" aria-label="Bilder av Karen Elisabeth og Birk">
+      <div class="frame">
+        <img class="frame-crest" src="images/ramme-topp.svg" alt="">
+        <div class="mat">
+          <img class="frame-corner tl" src="images/ramme-hjorne.svg" alt="">
+          <img class="frame-corner tr" src="images/ramme-hjorne.svg" alt="">
+          <img class="frame-corner bl" src="images/ramme-hjorne.svg" alt="">
+          <img class="frame-corner br" src="images/ramme-hjorne.svg" alt="">
+          <div class="slides">
+            <img class="active" src="images/galleri/IMG_2083.jpg" alt="Karen Elisabeth og Birk" width="1350" height="1800" style="object-position: 50% 30%" fetchpriority="high">
+            <img src="images/galleri/IMG_4285.jpg" alt="Karen og Birk i fjellet" width="1350" height="1800" style="object-position: 50% 30%" loading="lazy">
+            <img src="images/galleri/IMG_6600.jpg" alt="Karen og Birk på trappa" width="1350" height="1800" style="object-position: 50% 55%" loading="lazy">
+            <img src="images/galleri/IMG_1543.jpg" alt="Karen og Birk i et lysrom" width="1350" height="1800" style="object-position: 50% 45%" loading="lazy">
+            <img src="images/galleri/IMG_7035.jpg" alt="Karen og Birk på tur" width="1350" height="1800" style="object-position: 50% 40%" loading="lazy">
+            <img src="images/galleri/IMG_4601.jpg" alt="Skyggene av Karen og Birk som lager et hjerte" width="1013" height="1800" style="object-position: 50% 45%" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="dots" role="group" aria-label="Velg bilde"></div>
+    </div>
+
+    <a class="scroll-hint" href="#velkommen" aria-label="Les mer">
+      <span class="scroll-text">Les mer</span>
+      <span class="scroll-ring" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 9.5 L12 14.5 L17 9.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+  </header>
+  </div>
+
+  <main class="screen details" id="velkommen">
+  <section class="welcome">
+    <p class="script-heading">Velkommen</p>
+    <p class="intro">
       Vi gleder oss til å feire dagen vår med dere!
-      Her finner du alt du trenger å vite. Gi oss gjerne svar så snart som mulig.
+      Her finner du alt du trenger å vite.
     </p>
   </section>
 
   <section>
-    <h2>Dagen</h2>
+    <h2 class="with-sprigs"><img src="images/kvist.svg" alt=""><span>Dagen</span><img class="flip" src="images/kvist.svg" alt=""></h2>
     <div class="events">
-      <div class="card">
+      <article class="card">
+        <img class="card-sprig" src="images/kort-a.svg" alt="">
+        <p class="card-label">Seremoni</p>
         <h3>Vielse</h3>
         <!-- TODO: riktig tid og sted -->
         <p class="time"><span class="placeholder">Kl. 14:00</span></p>
-        <p><strong><span class="placeholder">Navn på kirke / sted</span></strong></p>
-        <p><span class="placeholder">Adresse, postnummer sted</span></p>
+        <hr class="rule">
+        <p class="place"><span class="placeholder">Navn på kirke / sted</span></p>
+        <p class="address"><span class="placeholder">Adresse, postnummer sted</span></p>
         <a class="map" href="https://maps.google.com/?q=ADRESSE+VIELSE" target="_blank" rel="noopener">Vis i kart</a>
-      </div>
-      <div class="card">
+      </article>
+      <article class="card">
+        <img class="card-sprig" src="images/kort-b.svg" alt="">
+        <p class="card-label">Feiring</p>
         <h3>Fest</h3>
-        <!-- TODO: riktig tid og sted -->
+        <!-- TODO: riktig tid -->
         <p class="time"><span class="placeholder">Fra kl. 17:00</span></p>
-        <p><strong><span class="placeholder">Navn på festlokale</span></strong></p>
-        <p><span class="placeholder">Adresse, postnummer sted</span></p>
-        <a class="map" href="https://maps.google.com/?q=ADRESSE+FEST" target="_blank" rel="noopener">Vis i kart</a>
-      </div>
+        <hr class="rule">
+        <p class="place">Kulturhuset</p>
+        <p class="address">Sykkylven</p>
+        <a class="map" href="https://maps.google.com/?q=Kulturhuset+Sykkylven" target="_blank" rel="noopener">Vis i kart</a>
+      </article>
     </div>
   </section>
 
-  <section>
-    <h2>Kommer du?</h2>
+  <section class="rsvp-cta">
+    <h2 class="with-sprigs"><img src="images/kvist.svg" alt=""><span>Kommer du?</span><img class="flip" src="images/kvist.svg" alt=""></h2>
     <!-- TODO: riktig svarfrist -->
     <p>Gi oss beskjed innen <span class="placeholder">1. desember 2026</span>.</p>
-    <p style="margin-top:1.5rem"><a class="button" href="svar.html">Svar her</a></p>
-    <img class="flower bottom" src="images/blomster.svg" alt="">
+    <p class="cta"><a class="button" href="svar.html">Svar her</a></p>
   </section>
 
-  <footer>Med kjærlig hilsen Birk &amp; Karen</footer>
+  <footer>
+    <img class="flower bottom skille" src="images/skille.svg" alt="">
+    <p>Med kjærlig hilsen</p>
+    <p class="script">Karen Elisabeth &amp; Birk</p>
+  </footer>
+
+  <div class="garland bottom" aria-hidden="true">
+    <img class="bl" src="images/ranke-3.svg" alt="">
+    <img class="br" src="images/ranke-4.svg" alt="">
+  </div>
+  </main>
+
+  <script src="lysbilder.js"></script>
+  <script src="animasjon.js"></script>
 </body>
 </html>

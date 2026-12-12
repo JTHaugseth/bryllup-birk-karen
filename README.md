@@ -1,4 +1,4 @@
-# Bryllup Birk & Karen
+# Bryllup Karen Elisabeth & Birk
 
 En liten nettside for bryllupet: informasjon om dato, tid og sted for vielse og fest, og en egen side der gjestene kan svare om de kommer. Svarene havner i et privat Google Sheet.
 
@@ -10,26 +10,29 @@ En liten nettside for bryllupet: informasjon om dato, tid og sted for vielse og 
 | `svar.html` | Svarskjemaet |
 | `style.css` | Utseende (cream white bakgrunn) |
 | `rsvp.js` | Sender svar til Google Sheet |
+| `lysbilder.js` | Lysbildefremvisningen på forsiden |
+| `animasjon.js` | Inntoningen når siden lastes og når man blar nedover |
 | `apps-script/Code.gs` | Scriptet som tar imot svar i Google Sheets |
-| `images/` | Blomster og bilde |
+| `images/` | Blomster, blomsterranker og blomsterkvist |
+| `images/galleri/` | Bildene i lysbildefremvisningen |
 
 ## 1. Fyll inn riktig informasjon
 
-Alt som er utheva med gul bakgrunn på siden er midlertidig tekst. Søk etter `placeholder` og `TODO` i `index.html`:
+Midlertidig tekst er merket med `<span class="placeholder">` i koden. Søk etter `placeholder` og `TODO` i `index.html` og `svar.html`:
 
 - Dato, tid og sted for vielse og fest
 - Kartlenkene (`ADRESSE+VIELSE` og `ADRESSE+FEST`, bytt mellomrom med `+`)
-- Svarfrist
+- Svarfrist (står både i `index.html` og `svar.html`)
 
-Når teksten er riktig, fjern `<span class="placeholder">` rundt den (eller slett `.placeholder`-regelen i `style.css`).
+Når teksten er riktig, kan dere fjerne `<span class="placeholder">` rundt den.
 
-**Bilde:** legg bildet av Birk og Karen i `images/bilde.jpg` og bytt `images/bilde-placeholder.svg` til `images/bilde.jpg` i `index.html`.
+**Bilder:** forsiden har en lysbildefremvisning med bildene i `images/galleri/`. Bildene står i `index.html` under `slideshow`, og det første vises først. Vil dere legge til et bilde, gjør det mindre først (rundt 1800 px på den lengste siden) og fjern stedsinformasjonen, legg det i `images/galleri/` og kopier en av `<img>`-linjene. Med `object-position` kan dere flytte utsnittet opp eller ned.
 
-**Blomster:** bytt ut `images/blomster.svg` med blomstene fra invitasjonen (PNG eller SVG med gjennomsiktig bakgrunn fungerer best). Behold filnavnet, eller oppdater de tre stedene den brukes.
+**Blomster:** pynten er tegnet som SVG i stil med grønne blader og hvite blomster, med lilla peoner kun i hjørnerankene. Hjørnerankene er `images/ranke-1.svg` til `ranke-4.svg` (én per hjørne), skillelinjen under datoen og i bunnen er `images/skille.svg`, kvistene ved overskriftene er `images/kvist.svg`, og rankene over kortene er `images/kort-a.svg` og `kort-b.svg`. Alle kan byttes ut med egne bilder (PNG eller SVG med gjennomsiktig bakgrunn) ved å beholde filnavnet.
 
 ## 2. Koble til Google Sheet (ca. 5 minutter)
 
-Gjør dette på Google-kontoen som skal eie svarene (helst Birk eller Karen sin).
+Gjør dette på Google-kontoen som skal eie svarene (helst Karen eller Birk sin).
 
 1. Lag et nytt Google Sheet, for eksempel «Bryllup svar». **Ikke del det med noen** utenom brudeparet.
 2. Velg **Utvidelser → Apps Script**.
@@ -42,7 +45,9 @@ Gjør dette på Google-kontoen som skal eie svarene (helst Birk eller Karen sin)
 6. Kopier **URL-en til nettappen** (slutter på `/exec`).
 7. Lim den inn i `rsvp.js` på linja `const SCRIPT_URL = "...";`.
 
-Test ved å sende et svar fra `svar.html`. En ny fane «Svar» dukker opp i arket med svaret.
+Test ved å sende et svar fra `svar.html`. En ny fane «Svar» dukker opp i arket med svaret. Kolonnene er Tidspunkt, Navn, Kommer, Antall, Følge (navnene på de andre som kommer), Allergier og Hilsen.
+
+Har dere allerede en fane «Svar» fra en eldre versjon av scriptet, slett fanen (eller sett inn kolonnen «Følge» etter «Antall») før dere tester, så kolonnene stemmer.
 
 Endrer dere scriptet senere: **Implementer → Administrer implementeringer → rediger → Ny versjon**, så beholder dere samme URL.
 
