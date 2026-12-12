@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Svar – Birk &amp; Karen</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Informasjon</a>
+    <a href="svar.html" aria-current="page">Svar</a>
+  </nav>
+
+  <header class="hero">
+    <img class="flower" src="images/blomster.svg" alt="">
+    <p class="eyebrow">Birk &amp; Karen</p>
+    <h1>Kommer du?</h1>
+  </header>
+
+  <section style="padding-top:0">
+    <form id="rsvp" novalidate>
+      <div class="field">
+        <label for="name">Navn</label>
+        <input type="text" id="name" name="name" maxlength="100" required autocomplete="name">
+      </div>
+
+      <fieldset class="field">
+        <legend>Kommer du?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="attending" value="ja" required><span>Ja, jeg kommer!</span></label>
+          <label class="choice"><input type="radio" name="attending" value="nei"><span>Nei, dessverre</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field" data-show-if-yes>
+        <label for="guests">Antall personer (inkludert deg)</label>
+        <input type="number" id="guests" name="guests" min="1" max="10" value="1" inputmode="numeric">
+      </div>
+
+      <div class="field" data-show-if-yes>
+        <label for="allergies">Allergier eller matpreferanser</label>
+        <input type="text" id="allergies" name="allergies" maxlength="300">
+      </div>
+
+      <div class="field">
+        <label for="message">Hilsen til brudeparet (valgfritt)</label>
+        <textarea id="message" name="message" maxlength="1000"></textarea>
+      </div>
+
+      <!-- Felle for roboter. Mennesker ser ikke dette feltet. -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Ikke fyll ut dette feltet</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <p style="text-align:center"><button class="button" type="submit">Send svar</button></p>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="thanks" hidden>
+      <h2>Tusen takk!</h2>
+      <p id="thanks-text">Vi har fått svaret ditt.</p>
+      <p><a href="index.html">Tilbake til informasjon</a></p>
+    </div>
+
+    <img class="flower bottom" src="images/blomster.svg" alt="">
+  </section>
+
+  <footer>Med kjærlig hilsen Birk &amp; Karen</footer>
+  <script src="rsvp.js"></script>
+</body>
+</html>
