@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=12">
   <script>
     // Inntoning: slås bare på når bevegelse er ønsket. Vises alt uansett hvis animasjon.js ikke laster.
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -20,7 +20,7 @@
     }
   </script>
 </head>
-<body>
+<body id="top">
   <div class="screen first">
   <div class="garland" aria-hidden="true">
     <img class="tl" src="images/ranke-1.svg" alt="">
@@ -72,6 +72,10 @@
   </div>
 
   <main class="screen details" id="velkommen">
+  <div class="side-ranker" aria-hidden="true">
+    <img class="sl" src="images/side-1.svg?v=2" alt="">
+    <img class="sr" src="images/side-2.svg?v=2" alt="">
+  </div>
   <section class="welcome">
     <p class="script-heading">Velkommen</p>
     <p class="intro">
@@ -82,24 +86,23 @@
 
   <section>
     <h2 class="with-sprigs"><img src="images/kvist.svg" alt=""><span>Dagen</span><img class="flip" src="images/kvist.svg" alt=""></h2>
+    <p class="dagen-note">Programmet for dagen er ikke helt klart ennå. Tider og mer informasjon kommer senere.</p>
     <div class="events">
       <article class="card">
         <img class="card-sprig" src="images/kort-a.svg" alt="">
         <p class="card-label">Seremoni</p>
         <h3>Vielse</h3>
-        <!-- TODO: riktig tid og sted -->
-        <p class="time"><span class="placeholder">Kl. 14:00</span></p>
+        <!-- TODO: tid og sted når det er bestemt (legg gjerne tilbake adresse og kartlenke som på festen) -->
+        <p class="time">Tid kommer senere</p>
         <hr class="rule">
-        <p class="place"><span class="placeholder">Navn på kirke / sted</span></p>
-        <p class="address"><span class="placeholder">Adresse, postnummer sted</span></p>
-        <a class="map" href="https://maps.google.com/?q=ADRESSE+VIELSE" target="_blank" rel="noopener">Vis i kart</a>
+        <p class="place">Sted kommer senere</p>
       </article>
       <article class="card">
         <img class="card-sprig" src="images/kort-b.svg" alt="">
         <p class="card-label">Feiring</p>
         <h3>Fest</h3>
-        <!-- TODO: riktig tid -->
-        <p class="time"><span class="placeholder">Fra kl. 17:00</span></p>
+        <!-- TODO: tid når det er bestemt -->
+        <p class="time">Tid kommer senere</p>
         <hr class="rule">
         <p class="place">Kulturhuset</p>
         <p class="address">Sykkylven</p>
@@ -114,19 +117,71 @@
     <p class="cta"><a class="button" href="svar.html">Svar her</a></p>
   </section>
 
+  <a class="scroll-hint neste" href="#praktisk" aria-label="Praktisk informasjon">
+    <span class="scroll-text">Praktisk informasjon</span>
+    <span class="scroll-ring" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7 9.5 L12 14.5 L17 9.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+
+  </main>
+
+  <div class="screen details practical" id="praktisk">
+  <section class="info">
+    <h2 class="with-sprigs"><img src="images/kvist.svg" alt=""><span>Godt å vite</span><img class="flip" src="images/kvist.svg" alt=""></h2>
+    <div class="info-grid">
+      <article class="card info-card">
+        <img class="card-sprig" src="images/kort-a.svg" alt="">
+        <p class="card-label">Antrekk</p>
+        <h3>Fargerikt og formelt</h3>
+        <hr class="rule">
+        <p class="kodeord"><span>Pent</span><span>Elegant</span><span>Festlig</span></p>
+        <p class="kodeord-tekst">Vi gleder oss til å se dere i finstas!</p>
+      </article>
+      <article class="card info-card">
+        <img class="card-sprig" src="images/kort-b.svg" alt="">
+        <p class="card-label">Toastmaster</p>
+        <h3>Stian Dreyer Røkke Thorsen</h3>
+        <hr class="rule">
+        <p>Vil du holde tale eller bidra med noe under festen? Ta kontakt med Stian.</p>
+        <a class="tel" href="tel:+4794874474">948 74 474</a>
+      </article>
+      <article class="card info-card">
+        <img class="card-sprig" src="images/kort-a.svg" alt="">
+        <p class="card-label">Barn</p>
+        <h3>En fest for voksne</h3>
+        <hr class="rule">
+        <p>Vi har valgt å feire dagen med bare voksne gjester, og håper på forståelse for at barn ikke er invitert.</p>
+      </article>
+    </div>
+
+    <!-- Fylles inn når det er klart -->
+    <div class="soon-grid">
+      <div class="soon"><p class="card-label">Meny</p><p class="soon-text">Kommer senere</p></div>
+      <div class="soon"><p class="card-label">Ønskeliste</p><p class="soon-text">Kommer senere</p></div>
+      <div class="soon"><p class="card-label">Sangønsker</p><p class="soon-text">Kommer senere</p></div>
+    </div>
+  </section>
+
   <footer>
     <img class="flower bottom skille" src="images/skille.svg" alt="">
     <p>Med kjærlig hilsen</p>
     <p class="script">Karen Elisabeth &amp; Birk</p>
+    <a class="to-top" href="#top" aria-label="Bla opp til toppen">
+      <span class="scroll-ring" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 14.5 L12 9.5 L17 14.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="scroll-text">Bla opp til toppen</span>
+    </a>
   </footer>
 
   <div class="garland bottom" aria-hidden="true">
     <img class="bl" src="images/ranke-3.svg" alt="">
     <img class="br" src="images/ranke-4.svg" alt="">
   </div>
-  </main>
+  </div>
 
-  <script src="lysbilder.js?v=4"></script>
-  <script src="animasjon.js?v=4"></script>
+  <script src="lysbilder.js?v=12"></script>
+  <script src="animasjon.js?v=12"></script>
 </body>
 </html>

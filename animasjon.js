@@ -14,7 +14,7 @@
   var forst = [
     '.garland:not(.bottom)', 'nav',
     '.hero-text .eyebrow', '.hero-text .names', '.hero-text .date', '.hero-text .skille',
-    '.slideshow', '.scroll-hint',
+    '.slideshow', '.hero .scroll-hint',
     '.hero.compact .names', '.hero.compact h1', '.hero.compact .lead', '.hero.compact .skille', '.form-wrap'
   ];
   var trinn = 0, lastet = [];
@@ -38,22 +38,28 @@
   // 2. Resten: tones inn når det kommer til syne.
   //    Hjørnerankene nederst følges hver for seg, fordi beholderen deres har null høyde og aldri «synes».
   var resten = document.querySelectorAll(
-    '.welcome > *, .details h2, .card, .rsvp-cta > p, footer > p, footer > .flower, .garland.bottom img'
+    '.welcome > *, .details h2, .dagen-note, .card, .soon, .rsvp-cta > p, .contact, footer > p, footer > .flower, footer > .to-top, .scroll-hint.neste, .side-ranker, .garland.bottom img'
   );
   if (!('IntersectionObserver' in window)) {
     resten.forEach(function (el) { vis(el, 0); });
     return;
   }
-  var obs = new IntersectionObserver(function (oppføringer) {
+  function inn(oppføringer) {
     var i = 0;
     oppføringer.forEach(function (o) {
-      if (!o.isIntersecting) return;
+      if (!o.isIntersecting || o.target.classList.contains('inne')) return;
       vis(o.target, i * 0.15);   // små forsinkelser når flere kommer inn samtidig, f.eks. kortene
       i++;
       obs.unobserve(o.target);
+      obsBunn.unobserve(o.target);
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  resten.forEach(function (el) { if (!el.dataset.lastet) obs.observe(el); });
+  }
+  // Vanligvis: tones inn når elementet er et stykke inne på skjermen.
+  var obs = new IntersectionObserver(inn, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  // Det som ligger helt nederst på skjermen (f.eks. «Les mer» etter et klikk på forrige «Les mer»)
+  // kommer aldri forbi marginen over, så det vises når mesteparten av det synes.
+  var obsBunn = new IntersectionObserver(inn, { threshold: 0.6 });
+  resten.forEach(function (el) { if (!el.dataset.lastet) { obs.observe(el); obsBunn.observe(el); } });
 
   // Helt nederst på siden kommer det siste aldri forbi marginen over, så vis det som gjenstår
   function bunn() {
@@ -63,6 +69,7 @@
       if (el.classList.contains('inne') || el.dataset.lastet) return;
       vis(el, i++ * 0.15);
       obs.unobserve(el);
+      obsBunn.unobserve(el);
     });
   }
   window.addEventListener('scroll', bunn, { passive: true });

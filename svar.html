@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&family=Lato:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=12">
   <script>
     // Inntoning: slås bare på når bevegelse er ønsket. Vises alt uansett hvis animasjon.js ikke laster.
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -19,7 +19,7 @@
     }
   </script>
 </head>
-<body class="side-svar">
+<body id="top" class="side-svar">
   <div class="garland" aria-hidden="true">
     <img class="tl" src="images/ranke-1.svg" alt="">
     <img class="tr" src="images/ranke-2.svg" alt="">
@@ -99,16 +99,31 @@
     </div>
   </section>
 
+  <section class="contact">
+    <p class="card-label">Spørsmål?</p>
+    <p class="contact-lead">Ta gjerne kontakt med oss</p>
+    <div class="contact-list">
+      <p><span class="contact-name">Karen Elisabeth Moltubakk</span> <a href="tel:+4797722775">977 22 775</a></p>
+      <p><span class="contact-name">Birk Hjellegjerde</span> <a href="tel:+4747273604">472 73 604</a></p>
+    </div>
+  </section>
+
   <footer>
     <img class="flower bottom skille" src="images/skille.svg" alt="">
     <p>Med kjærlig hilsen</p>
     <p class="script">Karen Elisabeth &amp; Birk</p>
+    <a class="to-top" href="#top" aria-label="Bla opp til toppen">
+      <span class="scroll-ring" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 14.5 L12 9.5 L17 14.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="scroll-text">Bla opp til toppen</span>
+    </a>
     <div class="garland bottom" aria-hidden="true">
       <img class="bl" src="images/ranke-3.svg" alt="">
       <img class="br" src="images/ranke-4.svg" alt="">
     </div>
   </footer>
-  <script src="rsvp.js?v=4"></script>
-  <script src="animasjon.js?v=4"></script>
+  <script src="rsvp.js?v=12"></script>
+  <script src="animasjon.js?v=12"></script>
 </body>
 </html>
