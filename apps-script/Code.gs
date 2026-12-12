@@ -32,6 +32,8 @@ function doPost(e) {
     const allergies = clean_(p.allergies, 300);
     const guestNames = clean_(p.guestNames, 1100); // navnene på de andre som kommer, skilt med komma
     const message = clean_(p.message, 1000);
+    // Overnatting: «Ja» = trenger hjelp, «Nei» = ordner selv, tomt = ikke svart
+    const lodging = p.lodging === "ja" ? "Ja" : p.lodging === "nei" ? "Nei" : "";
 
     if (!name) return json_({ ok: false, error: "Mangler navn." });
     if (!attending) return json_({ ok: false, error: "Mangler svar." });
@@ -45,7 +47,7 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      sheet_().appendRow([new Date(), name, attending, guests, folge, allergies, message]);
+      sheet_().appendRow([new Date(), name, attending, guests, folge, allergies, message, attending === "Ja" ? lodging : ""]);
     } finally {
       lock.releaseLock();
     }
@@ -65,7 +67,7 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(["Tidspunkt", "Navn", "Kommer", "Antall", "Følge", "Allergier", "Hilsen"]);
+    sh.appendRow(["Tidspunkt", "Navn", "Kommer", "Antall", "Følge", "Allergier", "Hilsen", "Trenger overnatting"]);
     sh.setFrozenRows(1);
   }
   return sh;

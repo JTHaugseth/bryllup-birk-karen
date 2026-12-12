@@ -22,7 +22,6 @@ Midlertidig tekst er merket med `<span class="placeholder">` i koden. Søk etter
 
 - Dato, tid og sted for vielse og fest
 - Kartlenkene (`ADRESSE+VIELSE` og `ADRESSE+FEST`, bytt mellomrom med `+`)
-- Svarfrist (står både i `index.html` og `svar.html`)
 
 Når teksten er riktig, kan dere fjerne `<span class="placeholder">` rundt den.
 
@@ -47,9 +46,9 @@ Gjør dette på Google-kontoen som skal eie svarene (helst Karen eller Birk sin)
 6. Kopier **URL-en til nettappen** (slutter på `/exec`).
 7. Lim den inn i `rsvp.js` på linja `const SCRIPT_URL = "...";`.
 
-Test ved å sende et svar fra `svar.html`. En ny fane «Svar» dukker opp i arket med svaret. Kolonnene er Tidspunkt, Navn, Kommer, Antall, Følge (navnene på de andre som kommer), Allergier og Hilsen.
+Test ved å sende et svar fra `svar.html`. En ny fane «Svar» dukker opp i arket med svaret. Kolonnene er Tidspunkt, Navn, Kommer, Antall, Følge (navnene på de andre som kommer), Allergier, Hilsen og Trenger overnatting (Ja, Nei eller tom hvis gjesten ikke svarte).
 
-Har dere allerede en fane «Svar» fra en eldre versjon av scriptet, slett fanen (eller sett inn kolonnen «Følge» etter «Antall») før dere tester, så kolonnene stemmer.
+Har dere allerede en fane «Svar» fra en eldre versjon av scriptet, slett fanen før dere tester (den lages på nytt med riktige kolonner), eller legg til de manglende kolonneoverskriftene selv: «Følge» etter «Antall», og «Trenger overnatting» helt til slutt.
 
 Endrer dere scriptet senere: **Implementer → Administrer implementeringer → rediger → Ny versjon**, så beholder dere samme URL.
 

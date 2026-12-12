@@ -1,6 +1,6 @@
 // Sender svar til Google Apps Script, som legger dem inn i et privat Google Sheet.
 // Lim inn web app-URL-en fra Apps Script her (se README.md).
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzK6jfoYkSNBw9ofbJ2WpcSpoOjoeUXdw17mY7p_caZxfusoWqd2pbHEmaR0-QwecXR/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyD5DdLtZVIYr7wkVOM5meoJk1-LyHSteRdWTb836oiWgn74HBT6E1jjTdpVPFkyVy9/exec";
 
 // Myke overganger i skjemaet. Med «redusert bevegelse» skjer alt med en gang.
 const rolig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -88,6 +88,7 @@ function folde(el, vis, ferdig) {
       guests: attending === "ja" ? String(guests) : "0",
       guestNames: attending === "ja" ? guestNames.join(", ") : "",
       allergies: attending === "ja" ? (data.get("allergies") || "").trim() : "",
+      lodging: attending === "ja" ? data.get("lodging") || "" : "",
       message: (data.get("message") || "").trim(),
       website: data.get("website") || "",
       elapsed: String(Date.now() - startedAt),
