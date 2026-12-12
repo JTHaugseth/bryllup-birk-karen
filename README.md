@@ -55,23 +55,28 @@ Endrer dere scriptet senere: **Implementer → Administrer implementeringer → 
 - **Alt kan angres** med versjonshistorikken i Google Sheets (Fil → Versjonshistorikk).
 - Slå på **2-trinnsbekreftelse** på Google-kontoen som eier arket. Det er den eneste veien inn til svarene.
 
-## 3. Legg nettsiden ut (Netlify, gratis)
+## 3. Nettsiden ligger på GitHub Pages
 
-1. Gå til [app.netlify.com](https://app.netlify.com) og logg inn med GitHub.
-2. **Add new site → Import an existing project → GitHub**, og velg dette repoet.
-3. La build-innstillingene stå tomme og klikk **Deploy**.
-4. Under **Site configuration → Change site name** kan dere velge f.eks. `karenogbirk.netlify.app`.
+Siden publiseres automatisk fra `main`-grenen i dette repoet med GitHub Pages, på adressen https://karenogbirk.no. Hver gang dere pusher til `main`, oppdateres siden etter et minutt eller to. Fila `CNAME` forteller GitHub hvilket domene siden skal bruke. Ikke slett den.
 
-Hver gang dere pusher til GitHub, oppdateres siden automatisk.
+Repoet er offentlig (det kreves for GitHub Pages på en gratis konto). Det er greit: koden inneholder ingenting hemmelig, og svarene ligger i det private Google Sheet-et.
 
-## 4. Koble til karenogbirk.no
+## 4. DNS for karenogbirk.no
 
-1. I Netlify: **Domain management → Add a domain**, skriv `karenogbirk.no` og bekreft.
-2. Netlify foreslår å bruke **Netlify DNS** og viser fire navnetjenere. Velg det.
-3. Logg inn der domenet ble kjøpt (f.eks. Domeneshop) og bytt **navnetjenere** for `karenogbirk.no` til de fire Netlify viste.
-4. Vent. Det tar som regel fra noen minutter til noen timer. Netlify setter opp HTTPS automatisk når domenet virker.
-5. Sjekk at både `karenogbirk.no` og `www.karenogbirk.no` åpner siden.
+Legg inn disse postene der domenet ble kjøpt, og slett eventuelle gamle A-, AAAA- eller CNAME-poster for `@` og `www` først:
 
-Vil dere heller beholde DNS hos domeneselskapet, velg «external DNS» i Netlify og legg inn nøyaktig de postene Netlify viser.
+| Type | Navn / vert | Verdi |
+| --- | --- | --- |
+| A | @ (tomt) | 185.199.108.153 |
+| A | @ (tomt) | 185.199.109.153 |
+| A | @ (tomt) | 185.199.110.153 |
+| A | @ (tomt) | 185.199.111.153 |
+| AAAA | @ (tomt) | 2606:50c0:8000::153 |
+| AAAA | @ (tomt) | 2606:50c0:8001::153 |
+| AAAA | @ (tomt) | 2606:50c0:8002::153 |
+| AAAA | @ (tomt) | 2606:50c0:8003::153 |
+| CNAME | www | jthaugseth.github.io |
+
+Det tar fra noen minutter til noen timer før domenet virker. Gå så til repoet på GitHub, **Settings → Pages**, og huk av **Enforce HTTPS** når den blir tilgjengelig.
 
 Vil dere teste lokalt først, åpne `index.html` direkte i nettleseren.
