@@ -60,8 +60,18 @@ Endrer dere scriptet senere: **Implementer → Administrer implementeringer → 
 1. Gå til [app.netlify.com](https://app.netlify.com) og logg inn med GitHub.
 2. **Add new site → Import an existing project → GitHub**, og velg dette repoet.
 3. La build-innstillingene stå tomme og klikk **Deploy**.
-4. Under **Site configuration → Change site name** kan dere velge f.eks. `birk-og-karen.netlify.app`.
+4. Under **Site configuration → Change site name** kan dere velge f.eks. `karenogbirk.netlify.app`.
 
 Hver gang dere pusher til GitHub, oppdateres siden automatisk.
+
+## 4. Koble til karenogbirk.no
+
+1. I Netlify: **Domain management → Add a domain**, skriv `karenogbirk.no` og bekreft.
+2. Netlify foreslår å bruke **Netlify DNS** og viser fire navnetjenere. Velg det.
+3. Logg inn der domenet ble kjøpt (f.eks. Domeneshop) og bytt **navnetjenere** for `karenogbirk.no` til de fire Netlify viste.
+4. Vent. Det tar som regel fra noen minutter til noen timer. Netlify setter opp HTTPS automatisk når domenet virker.
+5. Sjekk at både `karenogbirk.no` og `www.karenogbirk.no` åpner siden.
+
+Vil dere heller beholde DNS hos domeneselskapet, velg «external DNS» i Netlify og legg inn nøyaktig de postene Netlify viser.
 
 Vil dere teste lokalt først, åpne `index.html` direkte i nettleseren.
